@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A missing size has the absent entry, a single copy has both side counts zero, and the empty partition has empty support.",
+      "clause": "marked-odd-partitions",
+      "conclusion": "At fixed multiplicity, choosing the number of copies before the mark determines its unique position and the number of copies after it. This gives exactly the marked objects in the paper.",
+      "definitions": "The odd residue condition on natural numbers implies positivity. An absent entry is zero, and a marked entry stores the numbers of copies before and after the mark.",
+      "dependencies": "The partition encoding uses Mathlib finite support and natural numbers with remainder. It needs no upstream partition definition in the frozen target.",
+      "hypotheses": "At a size of positive multiplicity, both side counts are nonnegative and their sum is one less than that multiplicity.",
+      "nonvacuity": "Two copies of size one give distinct records according to whether the first or the second copy is marked.",
+      "quantifiers": "Every occupied size has its own mark, and the finite support ranges over all finite choices of positive odd sizes.",
+      "scope_and_credit": "Chern, Eichhorn, Fu, and Sellers recall the designated-summand model of Andrews, Lewis, and Lovejoy in the introduction on printed pages one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty support yields both zero weight and zero count. Either statistic can be zero only for the empty partition.",
+      "clause": "weight-and-size-count",
+      "conclusion": "The exponents of the weight variable and the distinct-size variable are exactly the two statistics computed by the Lean definitions.",
+      "definitions": "The weight sums each supported size multiplied by its multiplicity. The count is the cardinality of the support and each supported index occurs once.",
+      "dependencies": "Finite support cardinality and the natural-number sum come from Mathlib. Both statistics are defined directly in the frozen file.",
+      "hypotheses": "Each support index is an odd positive natural number and each marked entry has positive multiplicity, so every summand in the weight is positive.",
+      "nonvacuity": "Two copies of size one contribute two to the weight and one to the count, so distinct-size count differs from the number of parts.",
+      "quantifiers": "The weight and size count are defined for every partition and are applied separately to each output component.",
+      "scope_and_credit": "The introduction defines the weight, and the opening of Section Six defines the number of different sizes used as the refining statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at weight zero is selected from weight zero in the original series, where the empty partition has count zero.",
+      "clause": "even-index-operator",
+      "conclusion": "The Lean subtype implements the even-index operator on objects by imposing twice the weight index on every contributing input.",
+      "definitions": "The even-index operator selects the coefficient of twice an index and assigns it to that index, leaving the distinct-size variable unchanged.",
+      "dependencies": "The frozen Lean target expresses coefficient extraction through the input weight and count equalities on natural numbers.",
+      "hypotheses": "The input objects for this coefficient have exactly twice the output weight index and the prescribed distinct-size count.",
+      "nonvacuity": "Two copies of size one with either marked contribute to the weight-two coefficient and then appear at weight index one.",
+      "quantifiers": "The reindexing applies at every nonnegative weight index and at every occupied-size count.",
+      "scope_and_credit": "The paper defines the operator directly after Equation One dot Four on printed page four and applies it in the first question of Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero weight, only the empty partition has the required weight. It belongs to the input subtype at zero count.",
+      "clause": "even-weight-input",
+      "conclusion": "The input subtype is precisely the set contributing to the specified coefficient on the left of the refined identity after even-index extraction.",
+      "definitions": "The even-index operator selects the coefficient at twice the output weight index. The exponent of the distinct-size variable remains the prescribed count.",
+      "dependencies": "The subtype uses the frozen weight and count definitions and ordinary multiplication on natural numbers.",
+      "hypotheses": "The two subtype equalities enforce twice the weight index and exactly the specified occupied-size count for the input partition.",
+      "nonvacuity": "At index one and count one the input includes the two possible marks in a partition with two copies of size one.",
+      "quantifiers": "For every pair of natural numbers chosen by the universal target, the subtype ranges over all marked odd partitions with those input statistics.",
+      "scope_and_credit": "This is the left-hand coefficient interpretation of Equation Six dot One in the first question on printed page twenty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product admits an empty component. Two empty components are the only possible output at weight and count both zero.",
+      "clause": "ordered-pair-output",
+      "conclusion": "The output subtype is exactly the set counted by the matching coefficient of the square of the partition generating series.",
+      "definitions": "The Cartesian product is ordered and Lean projects its first and second components. Each component has its own support and support cardinality.",
+      "dependencies": "The frozen file uses the ordinary product of types and the sum of the frozen weight and size-count functions on its two projections.",
+      "hypotheses": "The two weights sum to the weight index, and the two occupied-size counts sum to the count index. Repeated sizes across components count once in each component.",
+      "nonvacuity": "At weight index two and count two, an output made of one marked part of size one in each component counts size one twice across the pair.",
+      "quantifiers": "The output subtype is defined at the same two natural-number indices, with both components ranging over the full marked odd partition type.",
+      "scope_and_credit": "This is the right-hand coefficient interpretation of Equation Six dot One. The product of two series indexes ordered pairs of factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty component is always permitted by the type. With positive weight and zero count, or zero weight and positive count, both constrained subtypes are empty.",
+      "clause": "order-and-empty-components",
+      "conclusion": "Both origin subtypes are singletons, so every equivalence of those subtypes sends the empty input to the pair of empty components.",
+      "definitions": "The support of the zero finitely supported function is empty. A pair of zero functions is the zero-weight and zero-count ordered pair.",
+      "dependencies": "The boundary behavior follows from positive natural-number summands, finite support and the Cartesian product used by the frozen definitions.",
+      "hypotheses": "Positive occupied sizes and positive multiplicities exclude nonempty partitions of weight zero. Summed counts vanish only when both component counts vanish.",
+      "nonvacuity": "At weight index one and count one the two ordered outputs have their single marked part in different components.",
+      "quantifiers": "The ordered pair condition and separate counts apply at every weight and count. The origin is included by the natural-number quantification.",
+      "scope_and_credit": "These cases follow from the nonnegative indices in the introduction and the coefficient formulation of the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target covers zero indices and infeasible fibres. An equivalence of empty fibres includes both inverse laws, with no inputs to check.",
+      "clause": "universal-bijection-and-inverse",
+      "conclusion": "An equivalence witnesses the requested bijection with an inverse and both inverse laws. The proposition asserts its existence for each pair of indices, and the fixed solution supplies the actual maps.",
+      "definitions": "The carrier of the Lean equivalence is the weight-and-count input subtype and its codomain is the weight-and-count ordered-pair subtype.",
+      "dependencies": "Mathlib supplies the equivalence structure. The later fixed Trureturing declaration gives an explicit witness after the carriers are identified.",
+      "hypotheses": "The equations on the chosen indices are incorporated into the carriers. No feasibility assumption restricts the universal quantifiers.",
+      "nonvacuity": "There are inhabited fibres with multiple marked objects, starting at weight index one and distinct-size count one.",
+      "quantifiers": "The target binds both indices universally and independently over natural numbers, which represent all and only nonnegative integers.",
+      "scope_and_credit": "The four authors ask for the refined PDO bijection in Section Six. Their earlier unrefined and signed-length correspondences give context for this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient counts one empty object on each side. The product also contains terms coming from pairs with a single empty component.",
+      "clause": "refined-generating-function",
+      "conclusion": "The fibre equivalences are the object-level proof asked for by the equation. At each pair of exponents they pair exactly the objects counted by the two coefficients.",
+      "definitions": "The even-index operator halves the index of each even-weight term while preserving its coefficient in the distinct-size variable. The square adds exponents from its two ordered factors.",
+      "dependencies": "The frozen target states the equivalent combinatorial obligation with finite-support partitions and equivalences. The series identity is the source description of those fibres.",
+      "hypotheses": "Both sums range over the same marked odd partition model, and the product uses the same distinct-size statistic in each factor.",
+      "nonvacuity": "The refined coefficient at weight index one and size count one counts two distinguishable objects on each side.",
+      "quantifiers": "Every bivariate coefficient is covered by the universal weight and size indices. Each coefficient also has only finitely many contributing marked partitions or ordered pairs.",
+      "scope_and_credit": "Section Six credits Fu and Sellers with the analytic identity and asks for its bijective proof. Trureturing subsequently provided the exact fibre equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab7cf3b86736279234bc3e4cdc39e59595a70421806a28e3830a2796bedcecb6",
+  "repository": "lean4human/L4H-20261210-205836-313E-OddMarkedPartitionDistinctSizeBijection",
+  "reviewer_operation": "site-review-ozJTo5GA0IclPDV7SNZsn943FFmr7Y-sL1lmdo2uLf8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question on printed page twenty asks for a bijective proof of the refined identity. The introduction supplies the mark rule, oddness, weight, and even-index operator, while Section Six specifies the distinct-size statistic. The anchored clauses account for both coefficient carriers at every pair of indices, ordered factors, the origin, and a map with a two-sided inverse. The independent second question asks for theta constant identities and bijections for two other parametrizations.",
+  "source_digest": "21c61fba3215e9f2eb60d0e0433facf4aaea376a7b0bb67b8d05b300db133860",
+  "target_id": "proposition"
+}
