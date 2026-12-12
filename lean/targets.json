@@ -21,7 +21,7 @@
         "zh": {
           "statement": "对任意 $n,k\\in\\mathbb{Z}_{\\ge 0}$，构造下列两集合之间的双射，并给出逆映射。\n\n$$\n\\bigl\\{\\lambda\\in\\mathrm{PDO}\\bigm| |\\lambda|=2n,\\ \\operatorname{div}(\\lambda)=k\\bigr\\}\n\\longleftrightarrow\n\\bigl\\{(\\mu,\\nu)\\in\\mathrm{PDO}^2\\bigm|\n|\\mu|+|\\nu|=n,\\ \\operatorname{div}(\\mu)+\\operatorname{div}(\\nu)=k\\bigr\\}.\n$$\n\n右侧为有序对。同一大小若出现在两个分量中，就在各分量中各计一次。允许空分量。当 $n=k=0$ 时，空分拆对应由两个空分拆组成的有序对。\n\n这正是式 (6.1) 按系数要求的双射。\n\n$$\nU_2\\!\\left(\\sum_{\\lambda\\in\\mathrm{PDO}}x^{\\operatorname{div}(\\lambda)}q^{|\\lambda|}\\right)\n=\\left(\\sum_{\\lambda\\in\\mathrm{PDO}}x^{\\operatorname{div}(\\lambda)}q^{|\\lambda|}\\right)^2.\n$$",
           "title": "保持部件大小种数的带标记奇部件分拆双射",
-          "value": "对每个重量和每个部件大小种数，这个可逆对应解释了 PDO 的二重卷积关系，并保留每种大小的标记位置信息。"
+          "value": "对每个重量和每个部件大小种数，这个双射用带标记分拆及其有序对解释 PDO 的二重卷积关系，且可以用逆映射恢复输入。"
         }
       },
       "source": {
@@ -31,11 +31,11 @@
           "Shishuo Fu",
           "James A. Sellers"
         ],
-        "locator": "arXiv:2611.39282v1, §6, first question, equation (6.1), p. 20.",
+        "locator": "arXiv:2611.39282v1. Section Six, first question, Equation Six dot One, printed page twenty.",
         "path": "README.md",
-        "prior_credit": "Chern, Eichhorn, Fu, and Sellers asked for the bijective proof in the first question of Section 6. They credit Fu and Sellers, Theorem 1.3 of their reference 7, for the analytic proof of the generating-function identity. Theorem 1.1 of the source gives the unrefined PDO bijection. Theorem 5.1 refines Kim’s bijection by preserving the difference between the lengths of the two odd-part rows in a tuple of distinct-part partitions.",
-        "revision": "bebe26bf60404888200fa3d994d32114239f1c4d",
-        "sha256": "30076f1370419be5d9de939cd76b84a1adf2601ef352db0113d1aec82fed36a5"
+        "prior_credit": "Chern, Eichhorn, Fu, and Sellers asked for a bijective proof of the refined identity in the first question of Section Six. The paper credits Fu and Sellers, in Theorem One dot Three of Reference Seven, with the analytic proof. Theorem One dot One of the source gives the unrefined bijection for marked odd partitions. Theorem Five dot One refines Kim’s bijection by preserving the signed length difference in the odd-part pair of the distinct-part model. The fixed Trureturing development gives a reversible correspondence for each weight index and occupied-size count in Equation Six dot One.",
+        "revision": "19d4e41c9caba00351d55d6b913b40f13daac461",
+        "sha256": "21c61fba3215e9f2eb60d0e0433facf4aaea376a7b0bb67b8d05b300db133860"
       },
       "state": "preparing",
       "target_digest": "abec83a13b5c80eccf3cc78eddf0550d5367e1a5be01cb2f1cdd23f6f045f13e"
