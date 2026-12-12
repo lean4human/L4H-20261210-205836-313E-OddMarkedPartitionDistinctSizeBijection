@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$\\mathrm{PDO}$ is the set of partitions into positive odd parts with exactly one marked occurrence of each part size present. A size of multiplicity $m>0$ has $m$ possible positions for its mark, each giving a different object.",
+      "id": "marked-odd-partitions",
+      "lean_fragment": "inductive PdoDistinctSizePart where\n  | absent\n  | marked (before after : ℕ)\n  deriving DecidableEq\n\ninstance : Zero PdoDistinctSizePart := ⟨.absent⟩\n\ndef PdoDistinctSizePart.multiplicity : PdoDistinctSizePart → ℕ\n  | .absent => 0\n  | .marked before after => before + after + 1\n\nabbrev PdoDistinctSizeOdd := {d : ℕ // d % 2 = 1}\n\nabbrev PdoDistinctSizePartition := PdoDistinctSizeOdd →₀ PdoDistinctSizePart",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weight $|\\lambda|$ is the sum of all parts. The statistic $\\operatorname{div}(\\lambda)$ counts the occupied part sizes",
+      "id": "weight-and-size-count",
+      "lean_fragment": "noncomputable def pdoDistinctSizeWeight (p : PdoDistinctSizePartition) : ℕ :=\n  ∑ d ∈ p.support, d.val * (p d).multiplicity\n\nabbrev pdoDistinctSizeCount (p : PdoDistinctSizePartition) : ℕ := p.support.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$U_2(\\sum_{j\\ge0}a_j q^j)=\\sum_{j\\ge0} a_{2j}q^j$",
+      "id": "even-index-operator",
+      "lean_fragment": "pdoDistinctSizeWeight p = 2 * n ∧ pdoDistinctSizeCount p = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl\\{\\lambda\\in\\mathrm{PDO}\\bigm| |\\lambda|=2n,\\ \\operatorname{div}(\\lambda)=k\\bigr\\}",
+      "id": "even-weight-input",
+      "lean_fragment": "abbrev PdoDistinctSizeInput (n k : ℕ) :=\n  {p : PdoDistinctSizePartition //\n    pdoDistinctSizeWeight p = 2 * n ∧ pdoDistinctSizeCount p = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl\\{(\\mu,\\nu)\\in\\mathrm{PDO}^2\\bigm|\n|\\mu|+|\\nu|=n,\\ \\operatorname{div}(\\mu)+\\operatorname{div}(\\nu)=k\\bigr\\}.",
+      "id": "ordered-pair-output",
+      "lean_fragment": "abbrev PdoDistinctSizeOutput (n k : ℕ) :=\n  {p : PdoDistinctSizePartition × PdoDistinctSizePartition //\n    pdoDistinctSizeWeight p.1 + pdoDistinctSizeWeight p.2 = n ∧\n    pdoDistinctSizeCount p.1 + pdoDistinctSizeCount p.2 = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pairs are ordered. A size that occurs in both components contributes one to each component’s count. Empty components are allowed. At $n=k=0$ the empty partition corresponds to the ordered pair of empty partitions.",
+      "id": "order-and-empty-components",
+      "lean_fragment": "abbrev PdoDistinctSizeInput (n k : ℕ) :=\n  {p : PdoDistinctSizePartition //\n    pdoDistinctSizeWeight p = 2 * n ∧ pdoDistinctSizeCount p = k}\n\nabbrev PdoDistinctSizeOutput (n k : ℕ) :=\n  {p : PdoDistinctSizePartition × PdoDistinctSizePartition //\n    pdoDistinctSizeWeight p.1 + pdoDistinctSizeWeight p.2 = n ∧\n    pdoDistinctSizeCount p.1 + pdoDistinctSizeCount p.2 = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n,k\\in\\mathbb{Z}_{\\ge 0}$, construct a bijection between the following sets and give its inverse.",
+      "id": "universal-bijection-and-inverse",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, Nonempty (PdoDistinctSizeInput n k ≃ PdoDistinctSizeOutput n k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This is the coefficientwise bijection requested for equation (6.1).\n\n$$\nU_2\\!\\left(\\sum_{\\lambda\\in\\mathrm{PDO}}x^{\\operatorname{div}(\\lambda)}q^{|\\lambda|}\\right)\n=\\left(\\sum_{\\lambda\\in\\mathrm{PDO}}x^{\\operatorname{div}(\\lambda)}q^{|\\lambda|}\\right)^2.\n$$",
+      "id": "refined-generating-function",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, Nonempty (PdoDistinctSizeInput n k ≃ PdoDistinctSizeOutput n k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-19d4e41c9caba00351d55d6b913b40f13daac461",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for a reversible correspondence at every nonnegative weight index and size count. Its input is a marked odd partition of twice the index. Its output is an ordered pair of marked odd partitions whose weights add to the index and whose individual distinct-size counts add to the input count.",
+      "credit": "Shane Chern, Dennis Eichhorn, Shishuo Fu, and James A. Sellers ask the first question in Section Six of Convolutive Sequences, Part Three. They cite Fu and Sellers for the analytic identity. Their own Theorem One dot One gives the unrefined PDO bijection, and Theorem Five dot One proves a signed length statistic is preserved in the distinct-part model. The later Trureturing development supplies the refined correspondence and its inverse.",
+      "motivation": "Counting marked odd partitions by weight alone hides how the number of distinct part sizes behaves under weight halving. A bijection for each distinct-size count explains the refined convolution identity through the partitions themselves.",
+      "statement": "For every $n,k\\in\\mathbb{Z}_{\\ge 0}$, construct a bijection between the following sets and give its inverse.\n\n$$\n\\bigl\\{\\lambda\\in\\mathrm{PDO}\\bigm| |\\lambda|=2n,\\ \\operatorname{div}(\\lambda)=k\\bigr\\}\n\\longleftrightarrow\n\\bigl\\{(\\mu,\\nu)\\in\\mathrm{PDO}^2\\bigm|\n|\\mu|+|\\nu|=n,\\ \\operatorname{div}(\\mu)+\\operatorname{div}(\\nu)=k\\bigr\\}.\n$$\n\nThe pairs are ordered. A size that occurs in both components contributes one to each component’s count. Empty components are allowed. At $n=k=0$ the empty partition corresponds to the ordered pair of empty partitions.\n\nThis is the coefficientwise bijection requested for equation (6.1).\n\n$$\nU_2\\!\\left(\\sum_{\\lambda\\in\\mathrm{PDO}}x^{\\operatorname{div}(\\lambda)}q^{|\\lambda|}\\right)\n=\\left(\\sum_{\\lambda\\in\\mathrm{PDO}}x^{\\operatorname{div}(\\lambda)}q^{|\\lambda|}\\right)^2.\n$$",
+      "title": "A distinct-size-preserving bijection for marked odd partitions"
+    },
+    "zh": {
+      "contribution": "对每个非负重量指标和部件大小种数，构造带标记奇部件分拆和分拆有序对之间的可逆对应。输入重量是指标的两倍，输出两分量的总重量等于指标，两分量各自的部件大小种数之和等于输入的种数。",
+      "credit": "Shane Chern、Dennis Eichhorn、Shishuo Fu 和 James A. Sellers 在《卷积序列》第三篇第六节提出第一问。原论文将恒等式的解析证明归于 Fu 与 Sellers。原论文定理一点一给出未细化的双射，定理五点一证明互异部件模型中的有符号长度差在对应中保持。Trureturing 的后续形式化给出保持大小种数的双射及其逆映射。",
+      "motivation": "只按重量计数时，无法看出重量减半如何影响出现的部件大小种数。对每个种数分别给出双射，可以直接用带标记奇部件分拆解释细化的卷积恒等式。",
+      "statement": "对任意 $n,k\\in\\mathbb{Z}_{\\ge 0}$，构造下列两集合之间的双射，并给出逆映射。\n\n$$\n\\bigl\\{\\lambda\\in\\mathrm{PDO}\\bigm| |\\lambda|=2n,\\ \\operatorname{div}(\\lambda)=k\\bigr\\}\n\\longleftrightarrow\n\\bigl\\{(\\mu,\\nu)\\in\\mathrm{PDO}^2\\bigm|\n|\\mu|+|\\nu|=n,\\ \\operatorname{div}(\\mu)+\\operatorname{div}(\\nu)=k\\bigr\\}.\n$$\n\n右侧为有序对。同一大小若出现在两个分量中，就在各分量中各计一次。允许空分量。当 $n=k=0$ 时，空分拆对应由两个空分拆组成的有序对。\n\n这正是式 (6.1) 按系数要求的双射。\n\n$$\nU_2\\!\\left(\\sum_{\\lambda\\in\\mathrm{PDO}}x^{\\operatorname{div}(\\lambda)}q^{|\\lambda|}\\right)\n=\\left(\\sum_{\\lambda\\in\\mathrm{PDO}}x^{\\operatorname{div}(\\lambda)}q^{|\\lambda|}\\right)^2.\n$$",
+      "title": "保持部件大小种数的带标记奇部件分拆双射"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-205836-313E-OddMarkedPartitionDistinctSizeBijection",
+  "review_scope": {
+    "boundary_cases": "The empty partition and the ordered pair of empty partitions are the unique objects at zero weight and zero count. At positive weight and zero count, or zero weight and positive count, both subtypes are empty. A single component may be empty whenever the other component satisfies the required totals.",
+    "correspondence": {
+      "conclusion": "For each pair of indices, the target asserts an equivalence of the input and output subtypes, with a forward map, its inverse, and both inverse laws.",
+      "correspondence": "Extracting the coefficient at the given weight and size count after halving the even input exponents selects the input subtype. Multiplying the series by itself selects the ordered pairs whose two weights and whose two counts sum to the prescribed values.",
+      "definitions": "A finite support of positive odd sizes records exactly one mark at every occupied size. The numbers before and after the mark determine the multiplicity and mark position. Weight sums sizes with multiplicity and the count is the size of the support.",
+      "hypotheses": "The weight index and the occupied-size count range independently over all natural numbers. The input has twice that index in weight. The two output weights sum to the index, and their counts are added as natural numbers.",
+      "reviewer": "site-review-ozJTo5GA0IclPDV7SNZsn943FFmr7Y-sL1lmdo2uLf8",
+      "scope": "The target covers the entire first question in Section Six, including infeasible indices and empty components. The same section separately asks about theta constant identities for two other parametrizations.",
+      "source_statement": "The original four authors explicitly ask for a bijective proof of Equation Six dot One in the first question of Section Six on printed page twenty."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses finite support, finite sums, products, subtypes and equivalences. The cited Trureturing development supplies the proof through the separate solution file.",
+    "domains": "The support indexes exactly positive odd natural numbers. Entries are absent or record natural numbers of copies on the two sides of the designated copy. Output is a Cartesian product of two copies of the partition type.",
+    "nonvacuity": "At weight index one and count one, the input consists of two copies of size one with either copy marked. On the output side, a single marked copy of size one lies in either ordered component, and the other component is empty.",
+    "preparer": "site-publication-19d4e41c9caba00351d55d6b913b40f13daac461",
+    "reviewer": "site-review-ozJTo5GA0IclPDV7SNZsn943FFmr7Y-sL1lmdo2uLf8",
+    "source_sha256": "21c61fba3215e9f2eb60d0e0433facf4aaea376a7b0bb67b8d05b300db133860",
+    "target_digest": "abec83a13b5c80eccf3cc78eddf0550d5367e1a5be01cb2f1cdd23f6f045f13e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shane Chern",
+      "Dennis Eichhorn",
+      "Shishuo Fu",
+      "James A. Sellers"
+    ],
+    "locator": "arXiv:2611.39282v1. Section Six, first question, Equation Six dot One, printed page twenty.",
+    "path": "README.md",
+    "prior_credit": "Chern, Eichhorn, Fu, and Sellers asked for a bijective proof of the refined identity in the first question of Section Six. The paper credits Fu and Sellers, in Theorem One dot Three of Reference Seven, with the analytic proof. Theorem One dot One of the source gives the unrefined bijection for marked odd partitions. Theorem Five dot One refines Kim’s bijection by preserving the signed length difference in the odd-part pair of the distinct-part model. The fixed Trureturing development gives a reversible correspondence for each weight index and occupied-size count in Equation Six dot One.",
+    "revision": "19d4e41c9caba00351d55d6b913b40f13daac461",
+    "sha256": "21c61fba3215e9f2eb60d0e0433facf4aaea376a7b0bb67b8d05b300db133860"
+  },
+  "source_digest": "21c61fba3215e9f2eb60d0e0433facf4aaea376a7b0bb67b8d05b300db133860",
+  "sources": {
+    "README.md": {
+      "sha256": "21c61fba3215e9f2eb60d0e0433facf4aaea376a7b0bb67b8d05b300db133860"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ninductive PdoDistinctSizePart where\n  | absent\n  | marked (before after : ℕ)\n  deriving DecidableEq\n\ninstance : Zero PdoDistinctSizePart := ⟨.absent⟩\n\ndef PdoDistinctSizePart.multiplicity : PdoDistinctSizePart → ℕ\n  | .absent => 0\n  | .marked before after => before + after + 1\n\nabbrev PdoDistinctSizeOdd := {d : ℕ // d % 2 = 1}\n\nabbrev PdoDistinctSizePartition := PdoDistinctSizeOdd →₀ PdoDistinctSizePart\n\nnoncomputable def pdoDistinctSizeWeight (p : PdoDistinctSizePartition) : ℕ :=\n  ∑ d ∈ p.support, d.val * (p d).multiplicity\n\nabbrev pdoDistinctSizeCount (p : PdoDistinctSizePartition) : ℕ := p.support.card\n\nabbrev PdoDistinctSizeInput (n k : ℕ) :=\n  {p : PdoDistinctSizePartition //\n    pdoDistinctSizeWeight p = 2 * n ∧ pdoDistinctSizeCount p = k}\n\nabbrev PdoDistinctSizeOutput (n k : ℕ) :=\n  {p : PdoDistinctSizePartition × PdoDistinctSizePartition //\n    pdoDistinctSizeWeight p.1 + pdoDistinctSizeWeight p.2 = n ∧\n    pdoDistinctSizeCount p.1 + pdoDistinctSizeCount p.2 = k}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, Nonempty (PdoDistinctSizeInput n k ≃ PdoDistinctSizeOutput n k)\n",
+    "state": "preparing",
+    "target_digest": "abec83a13b5c80eccf3cc78eddf0550d5367e1a5be01cb2f1cdd23f6f045f13e"
+  },
+  "target_id": "proposition"
+}

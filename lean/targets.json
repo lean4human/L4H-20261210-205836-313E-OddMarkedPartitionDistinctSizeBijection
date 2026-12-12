@@ -24,6 +24,30 @@
           "value": "对每个重量和每个部件大小种数，这个双射用带标记分拆及其有序对解释 PDO 的二重卷积关系，且可以用逆映射恢复输入。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition and the ordered pair of empty partitions are the unique objects at zero weight and zero count. At positive weight and zero count, or zero weight and positive count, both subtypes are empty. A single component may be empty whenever the other component satisfies the required totals.",
+        "correspondence": {
+          "conclusion": "For each pair of indices, the target asserts an equivalence of the input and output subtypes, with a forward map, its inverse, and both inverse laws.",
+          "correspondence": "Extracting the coefficient at the given weight and size count after halving the even input exponents selects the input subtype. Multiplying the series by itself selects the ordered pairs whose two weights and whose two counts sum to the prescribed values.",
+          "definitions": "A finite support of positive odd sizes records exactly one mark at every occupied size. The numbers before and after the mark determine the multiplicity and mark position. Weight sums sizes with multiplicity and the count is the size of the support.",
+          "hypotheses": "The weight index and the occupied-size count range independently over all natural numbers. The input has twice that index in weight. The two output weights sum to the index, and their counts are added as natural numbers.",
+          "reviewer": "site-review-ozJTo5GA0IclPDV7SNZsn943FFmr7Y-sL1lmdo2uLf8",
+          "scope": "The target covers the entire first question in Section Six, including infeasible indices and empty components. The same section separately asks about theta constant identities for two other parametrizations.",
+          "source_statement": "The original four authors explicitly ask for a bijective proof of Equation Six dot One in the first question of Section Six on printed page twenty."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses finite support, finite sums, products, subtypes and equivalences. The cited Trureturing development supplies the proof through the separate solution file.",
+        "domains": "The support indexes exactly positive odd natural numbers. Entries are absent or record natural numbers of copies on the two sides of the designated copy. Output is a Cartesian product of two copies of the partition type.",
+        "evidence": {
+          "audit_sha256": "28a4e0b138f6b5c45cb44e1cf77ef27b54ca05f75fc4b2e7b5f9ffbdafec25be",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab7cf3b86736279234bc3e4cdc39e59595a70421806a28e3830a2796bedcecb6"
+        },
+        "nonvacuity": "At weight index one and count one, the input consists of two copies of size one with either copy marked. On the output side, a single marked copy of size one lies in either ordered component, and the other component is empty.",
+        "preparer": "site-publication-19d4e41c9caba00351d55d6b913b40f13daac461",
+        "reviewer": "site-review-ozJTo5GA0IclPDV7SNZsn943FFmr7Y-sL1lmdo2uLf8",
+        "source_sha256": "21c61fba3215e9f2eb60d0e0433facf4aaea376a7b0bb67b8d05b300db133860",
+        "target_digest": "abec83a13b5c80eccf3cc78eddf0550d5367e1a5be01cb2f1cdd23f6f045f13e"
+      },
       "source": {
         "authors": [
           "Shane Chern",
@@ -37,7 +61,7 @@
         "revision": "19d4e41c9caba00351d55d6b913b40f13daac461",
         "sha256": "21c61fba3215e9f2eb60d0e0433facf4aaea376a7b0bb67b8d05b300db133860"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "abec83a13b5c80eccf3cc78eddf0550d5367e1a5be01cb2f1cdd23f6f045f13e"
     }
   }
