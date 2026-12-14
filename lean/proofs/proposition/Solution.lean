@@ -22,7 +22,7 @@ private theorem pdoPartEquiv_zero
     (part : D5.S3.Combinatorics.Partitions.ChernEichhornFuSellers.Part) :
     pdoPartEquiv part = 0 ↔ part = 0 := by
   cases part with
-  | absent => rfl
+  | absent => constructor <;> intro _ <;> rfl
   | marked before after =>
       change (PdoDistinctSizePart.marked before after = .absent) ↔
         (D5.S3.Combinatorics.Partitions.ChernEichhornFuSellers.Part.marked
